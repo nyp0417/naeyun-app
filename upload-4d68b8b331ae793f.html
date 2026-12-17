@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박나윤 국어</title>
+<meta name="claude:search" content="학원 학생용 모바일 웹앱 미리보기. 이름과 비밀번호로 로그인하면 응시할 시험 목록, 내 성적표, 제출할 과제를 한 화면에서 보는 앱 화면이에요. 연회색 바탕에 흰 둥근 카드, 검정과 남색 큰 버튼, 아래 메뉴 네 칸이 있는 휴대폰 앱 모양이에요.">
+<meta name="theme-color" content="#F2F3F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="박나윤 국어">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="upload-582afd478c18f85c.png">
+<link rel="icon" type="image/png" sizes="192x192" href="upload-92c899e8b462904c.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  :root { --ink:#111111; --navy:#1E3A6E; --bg:#F2F3F5; --card:#FFFFFF; --sub:#6B7280; --sub2:#4B5563; --line:#E5E7EB; --red:#B42318; --redbg:#FDECEC; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif; }
+  body { min-height: 100vh; min-height: 100dvh; }
+  button, input { font-family: inherit; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 110px); display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--card); border-radius: 28px; padding: 24px 22px; display: flex; flex-direction: column; gap: 18px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 16px; border-bottom: 3px solid var(--ink); }
+  .head .k { font-size: 14px; color: var(--sub); }
+  .head h1 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; }
+  .head .who { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .head .who b { font-size: 22px; font-weight: 900; }
+  .head .who span { font-size: 13px; color: var(--sub); }
+  .ttl { display: flex; flex-direction: column; gap: 2px; }
+
+  /* 로그인 */
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .field input { height: 52px; border-radius: 18px; border: 1px solid #D9DCE1; background: #fff; padding: 0 14px; font-size: 16px; color: var(--ink); width: 100%; }
+  .field input:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: transparent; }
+  .keep { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sub2); }
+  .keep input { width: 20px; height: 20px; accent-color: var(--navy); margin: 0; }
+  .btn { height: 56px; border-radius: 22px; border: 0; background: var(--ink); color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; width: 100%; cursor: pointer; }
+  .btn:disabled { opacity: .55; }
+  .err { color: var(--red); font-size: 14px; min-height: 20px; margin: -8px 0 0; }
+  .foot { text-align: center; font-size: 13px; color: var(--sub); margin: 8px 0 0; }
+
+  /* 메인 큰 버튼 */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .big { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #fff; border: 0; text-align: left; cursor: pointer; font: inherit; }
+  .big b { font-size: 17px; font-weight: 900; }
+  .big small { font-size: 12px; }
+  .big.exam { background: var(--ink); } .big.exam small { color: #C7CBD3; }
+  .big.rep { background: var(--navy); } .big.rep small { color: #C9D3E6; }
+  .wide { grid-column: span 2; background: var(--bg); border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .wide .t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .wide b { font-size: 17px; font-weight: 900; } .wide small { font-size: 12px; color: var(--sub2); }
+  .arrow { font-size: 18px; font-weight: 700; color: var(--navy); }
+
+  /* 목록 */
+  .sec { padding: 22px; gap: 10px; }
+  .sec h2 { margin: 0 0 4px; font-size: 17px; font-weight: 900; display: flex; justify-content: space-between; align-items: baseline; }
+  .sec h2 small { font-size: 12px; font-weight: 500; color: var(--sub); }
+  .row { border-radius: 18px; border: 1px solid var(--line); padding: 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-height: 64px; }
+  a.row.on { border: 2px solid var(--navy); padding: 13px; }
+  .row .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row .t b { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+  .row .t small { font-size: 12px; color: var(--sub); }
+  .row .go { font-size: 14px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; flex: none; }
+  .pill.new { background: var(--navy); color: #fff; }
+  .pill.done { background: var(--bg); color: var(--sub2); }
+  .pill.todo { background: var(--redbg); color: var(--red); }
+  .pill.wait { background: #EEF2F9; color: var(--navy); }
+  .empty { font-size: 14px; color: var(--sub); padding: 6px 2px; }
+  .more { background: none; border: 0; color: var(--navy); font-size: 14px; font-weight: 700; padding: 8px; cursor: pointer; }
+  .link { background: none; border: 0; padding: 0; color: var(--sub); font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+  /* 동명이인 */
+  .msg { font-size: 16px; line-height: 1.6; margin: 0; }
+  .names { display: flex; flex-direction: column; gap: 10px; }
+  .names button { height: 60px; border-radius: 18px; border: 2px solid var(--navy); background: #fff; font-size: 18px; font-weight: 900; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .names button small { font-size: 12px; font-weight: 500; color: var(--sub); }
+
+  /* 아래 메뉴 */
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 8px 0 calc(env(safe-area-inset-bottom) + 10px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); z-index: 5; }
+  nav > * { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--sub); padding: 6px 0; background: none; border: 0; text-decoration: none; cursor: pointer; font-family: inherit; }
+  nav .cur { color: var(--ink); font-weight: 700; }
+  nav { max-width: none; }
+
+  .banner { background: #fff; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--sub2); line-height: 1.5; }
+  .banner img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  .banner b { color: var(--ink); }
+  .banner .x { background: none; border: 0; font-size: 18px; color: var(--sub); padding: 4px 6px; cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 16px; font-size: 14px; max-width: 90vw; z-index: 9; text-align: center; }
+  .demo { background: #FFF7E0; color: #7A5300; border-radius: 16px; padding: 10px 14px; font-size: 13px; line-height: 1.5; }
+  .spin { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: s 0.8s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- 로그인 -->
+<main id="vLogin" class="wrap" hidden>
+  <div id="demoNote" class="demo" hidden>미리보기예요. 아무 이름과 숫자 8자리로 들어가 볼 수 있어요. 이름을 <b>이몽룡</b>으로 넣으면 동명이인 화면이 나와요.</div>
+  <form id="loginForm" class="card" style="padding: 28px 22px; gap: 22px" novalidate>
+    <div class="head" style="align-items: flex-start; flex-direction: column; gap: 4px; padding-bottom: 18px">
+      <span class="k">박나윤 국어</span>
+      <h1 style="font-size: 30px">로그인</h1>
+      <span style="font-size: 14px; color: var(--sub2)">시험 응시 · 내 성적표 · 과제 제출</span>
+    </div>
+    <div class="field">
+      <label for="inName">이름</label>
+      <input id="inName" name="name" autocomplete="name" placeholder="이름을 입력하세요" required>
+    </div>
+    <div class="field">
+      <label for="inPw">비밀번호</label>
+      <input id="inPw" name="pw" type="password" inputmode="numeric" autocomplete="current-password" maxlength="13" placeholder="휴대폰 번호 8자리 (010 제외)" required>
+    </div>
+    <label class="keep"><input id="inKeep" type="checkbox" checked>로그인 상태 유지</label>
+    <p id="loginErr" class="err" role="alert"></p>
+    <button id="loginBtn" class="btn" type="submit">로그인</button>
+  </form>
+  <p class="foot">비밀번호가 기억나지 않으면 선생님께 문의하세요</p>
+</main>
+
+<!-- 같은 반 동명이인 -->
+<main id="vPick" class="wrap" hidden>
+  <div class="card">
+    <div class="head" style="align-items: flex-start; flex-direction: column; gap: 4px">
+      <span class="k">박나윤 국어</span>
+      <h1>내 이름 고르기</h1>
+    </div>
+    <p class="msg">같은 반에 이름이 같은 친구가 있어요. 선생님이 정해 준 내 이름을 골라 주세요.</p>
+    <div id="pickList" class="names"></div>
+  </div>
+</main>
+
+<!-- 메인 -->
+<main id="vMain" class="wrap" hidden>
+  <div id="demoNote2" class="demo" hidden>미리보기 화면이에요. 목록은 예시이고 실제 학생 정보가 아니에요.</div>
+  <div id="installBanner" class="banner" hidden>
+    <img src="upload-92c899e8b462904c.png" alt="">
+    <span id="installText" style="flex: 1"></span>
+    <button id="installBtn" class="more" type="button" hidden>설치</button>
+    <button id="installX" class="x" type="button" aria-label="안내 닫기">×</button>
+  </div>
+
+  <div id="homeCard" class="card">
+    <div class="head">
+      <div class="ttl"><span class="k">박나윤 국어</span><h1 id="mainTitle">홈</h1></div>
+      <div class="who"><b id="stName"></b><span id="stSchool"></span></div>
+    </div>
+    <div id="bigBtns" class="grid">
+      <button id="bExam" class="big exam" type="button">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+        <b>시험 보기</b><small>답안 OMR 제출</small>
+      </button>
+      <a id="bReport" class="big rep" href="#" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        <b>내 성적표</b><small>누적 성적 확인</small>
+      </a>
+      <a id="bHw" class="wide" href="#" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E3A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span class="t"><b>과제 제출</b><small>사진 찍어서 바로 올리기</small></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </div>
+
+  <section id="examSec" class="card sec">
+    <h2>응시할 시험 <small id="examCount"></small></h2>
+    <div id="examList" style="display: flex; flex-direction: column; gap: 10px"></div>
+    <button id="examMore" class="more" type="button" hidden>지난 시험 더 보기</button>
+  </section>
+
+  <section id="hwSec" class="card sec">
+    <h2>제출할 과제 <small id="hwWeek"></small></h2>
+    <div id="hwList" style="display: flex; flex-direction: column; gap: 10px"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <button id="rePick" class="link" type="button" hidden>내 이름 다시 고르기</button>
+      <span></span>
+    </div>
+  </section>
+
+  <div style="display: flex; justify-content: center; gap: 16px; padding-top: 4px">
+    <button id="refreshBtn" class="link" type="button">새로고침</button>
+    <button id="logoutBtn" class="link" type="button">로그아웃</button>
+  </div>
+</main>
+
+<nav id="nav" hidden aria-label="메뉴">
+  <button type="button" data-tab="home" class="cur">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+  <button type="button" data-tab="exam">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>시험</button>
+  <a id="navReport" href="#" target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>성적표</a>
+  <button type="button" data-tab="hw">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>과제</button>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+/* ───────── 설정 ─────────
+ * API_URL: 새 앱스 스크립트(학생 앱 API)를 웹 앱으로 배포한 뒤 받은 /exec 주소를 넣으세요.
+ * 비워 두면 예시 데이터로 움직이는 미리보기가 돼요.
+ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCdeglr-WNzBLgia1sN4-c-787FqxyJrG_xf9TEXgYFPhKI_vZxLAniLfvPxlsMUHySA/exec';
+const HW_URL = 'https://script.google.com/macros/s/AKfycbx3ZUP_3TsYsdg57ybQNpEOHNqfH2BxkRNgwhsm2dHG4ikLaosmUaeF7SxlacMpE9KM3w/exec';
+const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+  set(k, v, keep) { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch (e) { mem[k] = v; } },
+  del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} delete mem[k]; }
+};
+const mem = {};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = d => { const p = String(d || '').split('-'); return p.length === 3 ? Number(p[1]) + '월 ' + Number(p[2]) + '일' : ''; };
+let data = null, tab = 'home', showAllExams = false;
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
+function show(v) { ['vLogin', 'vPick', 'vMain'].forEach(k => { $(k).hidden = k !== v; }); $('nav').hidden = v !== 'vMain'; window.scrollTo(0, 0); }
+
+/* ───────── 서버 ───────── */
+async function api(body) {
+  if (DEMO) return demoApi(body);
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error('연결이 잘 안 돼요. 잠시 뒤 다시 해 주세요.');
+  return res.json();
+}
+
+/* ───────── 로그인 ───────── */
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('inName').value.trim();
+  let pw = $('inPw').value.replace(/\D/g, '');
+  if (pw.length === 11 && pw.startsWith('010')) pw = pw.slice(3);   // 010까지 넣어도 받아 줌
+  $('loginErr').textContent = '';
+  if (!name) { $('loginErr').textContent = '이름을 입력해 주세요.'; return; }
+  if (pw.length !== 8) { $('loginErr').textContent = '비밀번호는 휴대폰 번호에서 010을 뺀 8자리예요.'; return; }
+  const btn = $('loginBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-label="확인 중"></span>';
+  try {
+    const r = await api({ action: 'login', name: name, pw: pw, pick: store.get('nyk_pick') || '' });
+    if (!r.ok) throw new Error(r.error || '로그인하지 못했어요.');
+    const keep = $('inKeep').checked;
+    store.del('nyk_token'); store.set('nyk_token', r.token, keep); store.set('nyk_keep', keep ? '1' : '', keep);
+    $('inPw').value = '';
+    got(r);
+  } catch (err) {
+    $('loginErr').textContent = err.message || String(err);
+  } finally { btn.disabled = false; btn.textContent = '로그인'; }
+});
+
+async function refresh(silent) {
+  const token = store.get('nyk_token');
+  if (!token) { show('vLogin'); return; }
+  try {
+    const r = await api({ action: 'data', token: token, pick: store.get('nyk_pick') || '' });
+    if (!r.ok) {
+      if (r.code === 'relogin') { logout(); return; }
+      throw new Error(r.error);
+    }
+    got(r);
+  } catch (err) { if (!silent) toast(err.message || '불러오지 못했어요.'); }
+}
+
+function got(r) {
+  data = r;
+  const keep = !!store.get('nyk_keep');
+  store.set('nyk_cache', JSON.stringify(r), keep);
+  if (r.homework && r.homework.needPick) { drawPick(r.homework.options); show('vPick'); return; }
+  render(); show('vMain');
+}
+
+function logout() { ['nyk_token', 'nyk_cache', 'nyk_pick', 'nyk_keep'].forEach(store.del); data = null; show('vLogin'); }
+$('logoutBtn').onclick = logout;
+$('refreshBtn').onclick = () => { refresh(false).then(() => toast('새로 불러왔어요')); };
+
+/* ───────── 동명이인 ───────── */
+function drawPick(opts) {
+  $('pickList').innerHTML = opts.map(o => '<button type="button" data-v="' + esc(o.value) + '">' + esc(o.label) +
+    (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>').join('');
+}
+$('pickList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  store.set('nyk_pick', b.dataset.v, true);
+  refresh(false);
+});
+$('rePick').onclick = () => { store.del('nyk_pick'); refresh(false); };
+
+/* ───────── 메인 그리기 ───────── */
+function render() {
+  const r = data, st = r.student;
+  $('stName').textContent = st.name;
+  $('stSchool').textContent = st.school || st.cls || '';
+  $('demoNote2').hidden = !DEMO;
+
+  const rep = r.reportUrl || '';
+  [$('bReport'), $('navReport')].forEach(a => { a.href = rep || '#'; a.dataset.none = rep ? '' : '1'; });
+  const hwUrl = (r.homework && r.homework.url) || r.homeworkUrl || HW_URL;
+  $('bHw').href = hwUrl;
+
+  // 시험
+  const ex = r.exams || [];
+  const todo = ex.filter(x => !x.submitted), done = ex.filter(x => x.submitted);
+  const limit = tab === 'exam' || showAllExams ? done.length : Math.min(done.length, 3);
+  const rows = todo.map(x =>
+    '<a class="row on" href="' + esc(x.url) + '" target="_blank" rel="noopener">' +
+      '<span class="pill ' + (x.isNew ? 'new">NEW' : 'wait">응시 전') + '</span>' +
+      '<span class="t"><b>' + esc(x.title) + '</b><small>' + (x.kind === 'school' ? '학교 시험 · 틀린 문항 입력' : (x.date ? md(x.date) + ' 시험' : '')) + '</small></span>' +
+      '<span class="go">응시 ›</span></a>').concat(done.slice(0, limit).map(x =>
+    '<a class="row" href="' + esc(x.url) + '" target="_blank" rel="noopener">' +
+      '<span class="pill done">제출 완료</span>' +
+      '<span class="t"><b>' + esc(x.title) + '</b><small>' + (x.submittedAt ? md(x.submittedAt) + ' 제출' : '제출함') + '</small></span>' +
+      '<span class="go" style="color: var(--sub)">결과 ›</span></a>'));
+  $('examList').innerHTML = rows.join('') || '<p class="empty">지금 응시할 시험이 없어요.</p>';
+  $('examCount').textContent = todo.length ? '안 낸 시험 ' + todo.length + '개' : '';
+  $('examMore').hidden = tab === 'exam' || showAllExams || done.length <= 3;
+
+  // 과제
+  const hw = r.homework || { items: [] };
+  const items = hw.items || [];
+  $('hwWeek').textContent = hw.week ? hw.week + ' 재검사' : '';
+  $('rePick').hidden = !hw.picked;
+  if (!items.length) {
+    $('hwList').innerHTML = '<p class="empty">' + (hw.allChecked ? '이번 주 과제 검사가 끝났어요.' : '이번 주 재검사 과제 없음') + '</p>';
+  } else {
+    $('hwList').innerHTML = items.map(it => {
+      const sub = it.kind === 'seo' ? '2차 서답형 테스트' : (hw.checkDay ? hw.checkDay + ' 검사' : '');
+      if (it.status === 'done') {
+        return '<div class="row"><span class="pill done">제출 완료</span><span class="t"><b>' + esc(it.label) + '</b>' +
+          (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>';
+      }
+      return '<a class="row on" href="' + esc(hw.url || hwUrl) + '" target="_blank" rel="noopener">' +
+        '<span class="pill todo">' + (it.status === 'redo' ? '다시 제출' : '미제출') + '</span>' +
+        '<span class="t"><b>' + esc(it.label) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+        '<span class="go">제출 ›</span></a>';
+    }).join('');
+  }
+  // 재검사 대상이 아니면 홈에서는 과제 칸 숨김 (과제 탭에서는 보여 줌)
+  $('hwSec').hidden = tab === 'exam' || (tab === 'home' && !items.length && !hw.allChecked);
+  $('examSec').hidden = tab === 'hw';
+  $('bigBtns').hidden = tab !== 'home';
+  $('mainTitle').textContent = tab === 'exam' ? '시험' : tab === 'hw' ? '과제' : '홈';
+  document.querySelectorAll('nav [data-tab]').forEach(b => b.classList.toggle('cur', b.dataset.tab === tab));
+}
+
+function setTab(t) { tab = t; showAllExams = false; render(); window.scrollTo(0, 0); }
+document.querySelectorAll('nav [data-tab]').forEach(b => { b.onclick = () => setTab(b.dataset.tab); });
+$('bExam').onclick = () => setTab('exam');
+$('examMore').onclick = () => { showAllExams = true; render(); };
+[$('bReport'), $('navReport')].forEach(a => a.addEventListener('click', e => {
+  if (a.dataset.none && !DEMO) { e.preventDefault(); toast('성적표가 아직 준비되지 않았어요. 선생님께 문의하세요.'); }
+}));
+// 미리보기에서는 실제 사이트로 넘어가지 않게
+if (DEMO) document.addEventListener('click', e => {
+  const a = e.target.closest('a[target="_blank"]'); if (!a) return;
+  e.preventDefault(); toast('실제 앱에서는 여기서 ' + (a.id === 'bReport' || a.id === 'navReport' ? '내 성적표' : a.closest('#hwSec') || a.id === 'bHw' ? '과제 제출' : '시험 답안') + ' 화면이 열려요.');
+}, true);
+
+/* ───────── 홈 화면 설치 안내 ───────── */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let deferred = null;
+function installHint() {
+  if (standalone || store.get('nyk_noinstall')) return;
+  if (deferred) {
+    $('installText').innerHTML = '<b>앱으로 설치</b>하면 홈 화면에서 바로 열 수 있어요.';
+    $('installBtn').hidden = false; $('installBanner').hidden = false;
+  } else if (isIOS) {
+    $('installText').innerHTML = '사파리 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.';
+    $('installBanner').hidden = false;
+  }
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installHint(); });
+$('installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('installBanner').hidden = true; };
+$('installX').onclick = () => { $('installBanner').hidden = true; store.set('nyk_noinstall', '1', true); };
+
+/* ───────── 시작 ───────── */
+(function start() {
+  $('demoNote').hidden = !DEMO;
+  const cached = store.get('nyk_cache');
+  if (store.get('nyk_token') && cached) {
+    try { data = JSON.parse(cached); if (!(data.homework && data.homework.needPick)) { render(); show('vMain'); } } catch (e) {}
+    refresh(true);
+  } else if (store.get('nyk_token')) {
+    refresh(false);
+  } else {
+    show('vLogin');
+  }
+  installHint();
+  // 앱으로 다시 돌아오면 목록 새로 불러오기
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && store.get('nyk_token')) refresh(true); });
+  if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+
+/* ───────── 미리보기용 예시 데이터 (실제 학생 정보 아님) ───────── */
+function demoApi(b) {
+  return new Promise(ok => setTimeout(() => {
+    let name = b.name;
+    if (b.action === 'data') { try { name = JSON.parse(store.get('nyk_demo') || '{}').name; } catch (e) {} }
+    if (b.action === 'login') store.set('nyk_demo', JSON.stringify({ name: b.name }), true);
+    name = name || '홍길동';
+    const dup = name.replace(/\s/g, '') === '이몽룡';
+    const base = '#';
+    const hw = dup && !b.pick
+      ? { needPick: true, items: [], options: [{ value: 'A', label: '이몽룡A', sub: '' }, { value: 'B', label: '이몽룡B', sub: '' }] }
+      : { needPick: false, picked: dup ? b.pick : '', week: '12월 3주차', checkDay: '목요일', url: '#',
+          items: [{ label: '문학 작품 분석지', kind: 'hw', status: 'todo' }, { label: '1주차 테스트 2차 서답형', kind: 'seo', status: 'redo' }, { label: '어휘 테스트 오답 정리', kind: 'hw', status: 'done' }] };
+    ok({ ok: true, token: 'demo-token-demo-token-demo', student: { name: dup && b.pick ? '이몽룡' + b.pick : name, cls: '서라벌고2', school: '서라벌고 2학년' },
+      reportUrl: '#', homeworkUrl: '#', homework: hw,
+      exams: [
+        { title: '서라벌2 중간모고 4회', kind: 'academy', date: '2026-12-16', submitted: false, isNew: true, url: base },
+        { title: '2학기 기말고사', kind: 'school', date: '2026-12-10', submitted: false, isNew: true, url: base },
+        { title: '서라벌2 중간모고 3회', kind: 'academy', date: '2026-12-08', submitted: true, submittedAt: '2026-12-08', url: base },
+        { title: '서라벌2 중간모고 2회', kind: 'academy', date: '2026-12-01', submitted: true, submittedAt: '2026-12-01', url: base },
+        { title: '서라벌2 중간모고 1회', kind: 'academy', date: '2026-11-24', submitted: true, submittedAt: '2026-11-25', url: base },
+        { title: '11월 어휘 모의고사', kind: 'academy', date: '2026-11-17', submitted: true, submittedAt: '2026-11-17', url: base }
+      ] });
+  }, 400));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "박나윤 국어",
+  "short_name": "박나윤 국어",
+  "description": "시험 응시, 내 성적표, 과제 제출을 한곳에서",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F3F5",
+  "theme_color": "#F2F3F5",
+  "icons": [
+    { "src": "upload-92c899e8b462904c.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "upload-ec34a08b45da86b2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "upload-25e6009016a87902.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "upload-582afd478c18f85c.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
